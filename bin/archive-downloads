@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e -u -o pipefail
+set -x
+src="${HOME}/Downloads"
+dst="${HOME}/old-Downloads"
+readarray -t ymfiles < <(find "$src" -type f -printf '%CY-%Cm %p\n' )
+for ymfile in "${ymfiles[@]}"; do
+	echo "$ymfile"
+	read -r ym file <<< "$ymfile"
+	echo "$ym"
+	echo "$file"
+	fdst="$dst/$ym"
+	mkdir -p "$fdst"
+	mv -v --target-directory="$fdst" "$file"
+done
